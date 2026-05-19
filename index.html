@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunny's Journey - Seed Germination Experiment</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for child-friendly typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for cute icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .cartoon-font {
+            font-family: 'Fredoka One', cursive;
+        }
+        .canvas-container {
+            position: relative;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #86efac;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #4ade80;
+        }
+        /* Bounce & pulse effects for child engagement */
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .mascot-bounce {
+            animation: gentle-bounce 3s infinite ease-in-out;
+        }
+        /* Sparkle effect */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .sparkler {
+            animation: sparkle 1.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Top Singapore Primary Science Banner -->
+    <header class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white py-3 px-6 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white p-2 rounded-full text-emerald-600 shadow-inner">
+                    <i class="fa-solid fa-seedling text-3xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl tracking-wide">Sunny's Journey! 🇸🇬</h1>
+                    <p class="text-xs text-teal-100 font-bold">Primary 1 - 3 Science: Cycles in Plants</p>
+                </div>
+            </div>
+            <!-- Audio Toggle & Narration Status -->
+            <div class="flex items-center gap-3 bg-teal-700/50 py-1.5 px-4 rounded-full border border-teal-400/30">
+                <button id="btnSoundToggle" class="flex items-center gap-2 hover:scale-105 transition-transform text-sm font-bold">
+                    <i id="soundIcon" class="fa-solid fa-bell text-yellow-300 text-lg"></i>
+                    <span id="soundText">SFX: ON</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Interactive Workspace -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-3 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: Interactive Mascot, Story/Narration Bubble, & Setup Checklist (4 Cols) -->
+        <section class="lg:col-span-4 flex flex-col gap-5">
+            
+            <!-- Singapore Sprout Mascot and Speech Bubble -->
+            <div class="bg-white rounded-2xl p-4 shadow-md border-4 border-emerald-200 flex flex-col gap-3 relative">
+                <div class="flex items-start gap-3">
+                    <!-- Mascot: Merly the Sprout (Cute Merlion/Seedling Hybrid) -->
+                    <div class="w-20 h-20 bg-emerald-100 rounded-full flex-shrink-0 flex items-center justify-center border-2 border-emerald-400 relative mascot-bounce shadow-inner">
+                        <!-- Custom SVG Merly Mascot -->
+                        <svg viewBox="0 0 100 100" class="w-16 h-16">
+                            <!-- Merlion tail background -->
+                            <path d="M75,70 C85,75 80,90 70,85 C65,82 70,72 75,70 Z" fill="#6ee7b7" stroke="#059669" stroke-width="2"/>
+                            <!-- Face -->
+                            <circle cx="50" cy="55" r="30" fill="#a7f3d0" stroke="#059669" stroke-width="2"/>
+                            <!-- Mane/Petals -->
+                            <path d="M30,30 C20,40 35,45 35,45 C35,45 40,30 30,30 Z" fill="#34d399" stroke="#059669" stroke-width="1.5"/>
+                            <path d="M70,30 C80,40 65,45 65,45 C65,45 60,30 70,30 Z" fill="#34d399" stroke="#059669" stroke-width="1.5"/>
+                            <path d="M50,20 C50,10 40,5 50,0 C60,5 50,10 50,20 Z" fill="#10b981" stroke="#047857" stroke-width="1.5"/> <!-- Sprout stem -->
+                            <path d="M50,12 C55,8 65,12 60,18 C55,18 50,15 50,12 Z" fill="#10b981"/> <!-- Sprout leaf -->
+                            <!-- Eyes -->
+                            <circle cx="42" cy="52" r="4" fill="#1e293b"/>
+                            <circle cx="58" cy="52" r="4" fill="#1e293b"/>
+                            <!-- Sparkles in eyes -->
+                            <circle cx="40" cy="50" r="1.5" fill="white"/>
+                            <circle cx="56" cy="50" r="1.5" fill="white"/>
+                            <!-- Cheeks -->
+                            <circle cx="37" cy="60" r="3" fill="#f87171" opacity="0.6"/>
+                            <circle cx="63" cy="60" r="3" fill="#f87171" opacity="0.6"/>
+                            <!-- Mouth -->
+                            <path d="M47,62 Q50,66 53,62" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 bg-yellow-400 text-xs px-1.5 py-0.5 rounded-full font-bold shadow text-amber-900 border border-amber-500">Merly</span>
+                    </div>
+
+                    <!-- Speech Bubble -->
+                    <div class="bg-emerald-50 rounded-2xl p-3 border-2 border-emerald-100 flex-grow relative">
+                        <!-- Arrow pointing to mascot -->
+                        <div class="absolute top-6 -left-2.5 w-4 h-4 bg-emerald-50 border-l-2 border-b-2 border-emerald-100 transform rotate-45"></div>
+                        <h4 class="text-sm font-bold text-emerald-800 mb-1">Merly says:</h4>
+                        <p id="narrationText" class="text-sm leading-relaxed text-slate-700">
+                            Hello friends! I am Merly! Let's find out how seeds grow. First, let's help Sunny get the three magic things needed to germinate! Click the buttons below!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The WOW Germination Conditions Checklist (Water, Oxygen, Warmth) -->
+            <div class="bg-white rounded-2xl p-4 shadow-md border-4 border-amber-200">
+                <h3 class="text-lg text-amber-700 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>The "W.O.W!" Conditions</span>
+                </h3>
+                <p class="text-xs text-slate-500 mb-4">A seed needs 3 main things to wake up from its sleep!</p>
+                
+                <div class="grid grid-cols-3 gap-2.5">
+                    <!-- Water (W) Button -->
+                    <button id="condWater" class="cond-btn p-3 bg-slate-50 border-2 border-slate-200 rounded-xl hover:bg-sky-50 transition-all flex flex-col items-center gap-1.5">
+                        <span class="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-lg shadow-inner cond-icon-box">
+                            <i class="fa-solid fa-droplet text-sky-500"></i>
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-wider">Water</span>
+                        <span class="text-[10px] text-slate-400 cond-status">(Off)</span>
+                    </button>
+
+                    <!-- Oxygen (O) Button -->
+                    <button id="condOxygen" class="cond-btn p-3 bg-slate-50 border-2 border-slate-200 rounded-xl hover:bg-teal-50 transition-all flex flex-col items-center gap-1.5">
+                        <span class="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-lg shadow-inner cond-icon-box">
+                            <i class="fa-solid fa-wind text-teal-500"></i>
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-wider">Oxygen</span>
+                        <span class="text-[10px] text-slate-400 cond-status">(Off)</span>
+                    </button>
+
+                    <!-- Warmth (W) Button -->
+                    <button id="condWarmth" class="cond-btn p-3 bg-slate-50 border-2 border-slate-200 rounded-xl hover:bg-amber-50 transition-all flex flex-col items-center gap-1.5">
+                        <span class="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-lg shadow-inner cond-icon-box">
+                            <i class="fa-solid fa-sun text-amber-500"></i>
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-wider">Warmth</span>
+                        <span class="text-[10px] text-slate-400 cond-status">(Off)</span>
+                    </button>
+                </div>
+
+                <!-- Setup Alert Box -->
+                <div id="setupAlert" class="mt-4 bg-amber-50 border border-amber-300 rounded-xl p-2.5 text-center text-xs text-amber-800 font-bold">
+                    💡 Click all 3 conditions to unlock germination!
+                </div>
+            </div>
+
+            <!-- Quiz Panel -->
+            <div class="bg-white rounded-2xl p-4 shadow-md border-4 border-sky-200 flex-grow flex flex-col justify-between">
+                <div>
+                    <h3 class="text-base text-sky-700 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                        <span>Pop Quiz Challenge!</span>
+                    </h3>
+                    <div id="quizContainer">
+                        <!-- Dynamic quiz loads here -->
+                        <div id="quizQuestion" class="text-sm font-bold text-slate-700 mb-3">
+                            Can a seed germinate without soil?
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <button onclick="checkAnswer(true)" class="quiz-opt w-full text-left p-2 border-2 border-slate-200 hover:border-sky-400 rounded-xl text-xs transition-all font-bold">
+                                👍 Yes! Water, Oxygen, and Warmth are enough.
+                            </button>
+                            <button onclick="checkAnswer(false)" class="quiz-opt w-full text-left p-2 border-2 border-slate-200 hover:border-sky-400 rounded-xl text-xs transition-all font-bold">
+                                👎 No! It must have rich soil first.
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="quizFeedback" class="mt-3 p-2 bg-slate-50 rounded-xl text-xs font-bold text-center border hidden"></div>
+            </div>
+        </section>
+
+        <!-- Center Column: Canvas Simulation and Playback controls (5 Cols) -->
+        <section class="lg:col-span-5 flex flex-col gap-4">
+            
+            <div class="bg-white rounded-3xl p-4 shadow-lg border-4 border-emerald-300 canvas-container flex flex-col gap-3">
+                
+                <!-- Day & Growth Status Header -->
+                <div class="flex justify-between items-center bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-100">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-bold text-emerald-800">Day Counter:</span>
+                        <span id="lblDayCount" class="text-2xl text-emerald-600 font-bold cartoon-font bg-white px-3 py-0.5 rounded-lg shadow-inner">0</span>
+                    </div>
+                    <div class="text-right">
+                        <span id="lblStatus" class="bg-amber-100 text-amber-800 border border-amber-200 text-xs px-2.5 py-1 rounded-full font-bold">Sleeping seed</span>
+                    </div>
+                </div>
+
+                <!-- Simulation Interactive Area (Canvas) -->
+                <div class="relative bg-sky-100 rounded-2xl overflow-hidden border-2 border-slate-200 h-[380px] w-full shadow-inner">
+                    <!-- Interactive Elements Overlay (Raindrops or Sun Rays) -->
+                    <div id="rainOverlay" class="absolute inset-x-0 top-0 h-40 pointer-events-none hidden">
+                        <!-- Simulated with pure CSS animations dynamically triggered -->
+                    </div>
+                    <div id="sunOverlay" class="absolute inset-0 bg-yellow-400/10 pointer-events-none hidden"></div>
+                    
+                    <canvas id="simCanvas" class="w-full h-full block"></canvas>
+                    
+                    <!-- Quick Toggle Overlay buttons inside canvas -->
+                    <div class="absolute bottom-4 right-4 flex flex-col gap-2">
+                        <button id="btnToggleRuler" class="bg-white/90 hover:bg-white text-slate-700 p-2.5 rounded-full shadow-md text-sm font-bold flex items-center justify-center border border-slate-300 hover:scale-105 transition-all">
+                            <i class="fa-solid fa-ruler-combined mr-1 text-emerald-600"></i> Ruler: <span id="rulerText" class="ml-1">ON</span>
+                        </button>
+                    </div>
+
+                    <!-- Water spray effect canvas particle helper overlay -->
+                    <div id="successOverlay" class="absolute inset-0 bg-emerald-900/40 hidden flex flex-col items-center justify-center p-6 text-center text-white backdrop-blur-sm z-10 transition-all">
+                        <div class="bg-white text-slate-800 p-6 rounded-3xl border-4 border-yellow-400 shadow-2xl scale-95 transition-transform duration-300 max-w-xs">
+                            <i class="fa-solid fa-award text-yellow-400 text-5xl mb-2 animate-bounce"></i>
+                            <h3 class="text-xl text-emerald-600 mb-1">Awesome Job!</h3>
+                            <p class="text-sm font-bold mb-4 text-slate-600">Sunny has successfully germinated into a healthy young plant in 20 days!</p>
+                            <button id="btnReplaySuccess" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-5 rounded-full text-xs shadow-md">
+                                Watch Again! <i class="fa-solid fa-rotate-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Controls Play/Pause/Slider -->
+                <div class="flex flex-col gap-3">
+                    <div class="flex items-center gap-3">
+                        <button id="btnPlayPause" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-2xl shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 flex-grow transition-all transform active:scale-95" disabled>
+                            <i id="playIcon" class="fa-solid fa-play"></i>
+                            <span id="playText">Start Germination!</span>
+                        </button>
+                        <button id="btnReset" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold p-3.5 rounded-2xl shadow-sm border border-slate-300 transition-all flex items-center justify-center" title="Reset Simulation">
+                            <i class="fa-solid fa-rotate-left text-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- Custom Scrubbing Day Slider -->
+                    <div class="flex items-center gap-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold text-slate-500 flex-shrink-0">Day Slider:</span>
+                        <input id="daySlider" type="range" min="0" max="20" step="0.1" value="0" class="flex-grow accent-emerald-500 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        <span class="text-xs font-bold text-slate-700 min-w-[35px] text-right"><span id="lblSliderVal">0.0</span>d</span>
+                    </div>
+
+                    <!-- Playback Speed Control -->
+                    <div class="flex items-center justify-between bg-slate-50 p-2 rounded-xl border border-slate-200 text-xs">
+                        <span class="font-bold text-slate-500">Speed Control:</span>
+                        <div class="flex gap-1">
+                            <button id="speedSlow" class="speed-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-bold hover:bg-slate-100">Slow</button>
+                            <button id="speedNormal" class="speed-btn px-2.5 py-1 rounded-lg bg-emerald-500 text-white border border-emerald-600 font-bold">Normal</button>
+                            <button id="speedFast" class="speed-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-bold hover:bg-slate-100">Fast</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Right Column: Measurement Ruler & Observation Lab Log (3 Cols) -->
+        <section class="lg:col-span-3 flex flex-col gap-4">
+            
+            <!-- Student Science Lab Observation Log -->
+            <div class="bg-white rounded-2xl p-4 shadow-md border-4 border-teal-200 flex flex-col h-full max-h-[585px]">
+                <div class="flex items-center gap-2 border-b-2 border-teal-100 pb-2 mb-3">
+                    <i class="fa-solid fa-book-open text-teal-600 text-lg"></i>
+                    <h3 class="text-md text-teal-800">My Science Journal</h3>
+                </div>
+
+                <!-- Plant measurements table -->
+                <div class="overflow-y-auto flex-grow custom-scrollbar pr-1">
+                    <table class="w-full text-xs text-left text-slate-600">
+                        <thead class="text-[10px] uppercase text-teal-800 bg-teal-50 sticky top-0 rounded">
+                            <tr>
+                                <th class="p-2 font-bold">Day</th>
+                                <th class="p-2 font-bold">Root (cm)</th>
+                                <th class="p-2 font-bold">Shoot (cm)</th>
+                                <th class="p-2 font-bold">Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tblMeasurements">
+                            <!-- Dynamically populated day logs -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Journal summary notes -->
+                <div class="mt-4 pt-3 border-t-2 border-teal-100 bg-emerald-50/50 p-2.5 rounded-xl text-[11px] text-teal-900 leading-relaxed font-bold">
+                    💡 <span class="text-teal-800 font-bold underline">Singapore Science Tip:</span> Notice how the **root** emerges *first* to anchor Sunny in the soil, followed by the **shoot**!
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer of the page -->
+    <footer class="bg-slate-100 border-t border-slate-200 py-3 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Singapore Science Explorers. Beautiful Offline Interactive Interactive Media Sandbox.</p>
+    </footer>
+
+    <script>
+        
+        // --- Core Simulation Constants & Variables ---
+        let currentDay = 0.0;
+        let isPlaying = false;
+        let speedMultiplier = 1.0; // Day increments per animation frame
+        let speedSetting = 'normal'; // slow, normal, fast
+        let showRuler = true;
+        let sfxOn = true;
+        let isFinished = false;
+
+        // Condition States (Water, Oxygen, Warmth) - Required to begin!
+        const conditions = {
+            water: false,
+            oxygen: false,
+            warmth: false
+        };
+
+        // DOM elements
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        const lblDayCount = document.getElementById('lblDayCount');
+        const lblSliderVal = document.getElementById('lblSliderVal');
+        const lblStatus = document.getElementById('lblStatus');
+        const btnPlayPause = document.getElementById('btnPlayPause');
+        const btnReset = document.getElementById('btnReset');
+        const daySlider = document.getElementById('daySlider');
+        const playIcon = document.getElementById('playIcon');
+        const playText = document.getElementById('playText');
+        const successOverlay = document.getElementById('successOverlay');
+        const btnReplaySuccess = document.getElementById('btnReplaySuccess');
+        const rainOverlay = document.getElementById('rainOverlay');
+        const sunOverlay = document.getElementById('sunOverlay');
+
+        // Condition elements
+        const condWater = document.getElementById('condWater');
+        const condOxygen = document.getElementById('condOxygen');
+        const condWarmth = document.getElementById('condWarmth');
+        const setupAlert = document.getElementById('setupAlert');
+
+        // Speeds
+        const speedSlow = document.getElementById('speedSlow');
+        const speedNormal = document.getElementById('speedNormal');
+        const speedFast = document.getElementById('speedFast');
+
+        // Audio & Speech
+        const btnSoundToggle = document.getElementById('btnSoundToggle');
+        const soundIcon = document.getElementById('soundIcon');
+        const soundText = document.getElementById('soundText');
+        const narrationText = document.getElementById('narrationText');
+
+        // --- Interactive Audio Synthesizer (Web Audio API) ---
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Cute synthesized game sounds
+        function playSound(type) {
+            if (!sfxOn) return;
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'click') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, now);
+                osc.frequency.exponentialRampToValueAtTime(150, now + 0.1);
+                gainNode.gain.setValueAtTime(0.15, now);
+                gainNode.gain.linearRampToValueAtTime(0, now + 0.1);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            } else if (type === 'unlock') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(261.6, now); // C4
+                osc.frequency.setValueAtTime(329.6, now + 0.08); // E4
+                osc.frequency.setValueAtTime(392.0, now + 0.16); // G4
+                osc.frequency.setValueAtTime(523.3, now + 0.24); // C5
+                gainNode.gain.setValueAtTime(0.15, now);
+                gainNode.gain.linearRampToValueAtTime(0, now + 0.45);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            } else if (type === 'success') {
+                osc.type = 'triangle';
+                // Joyful flourish
+                const notes = [261.6, 329.6, 392.0, 523.3, 659.3, 784.0, 1046.5];
+                notes.forEach((freq, idx) => {
+                    const oscNode = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+                    oscNode.type = 'triangle';
+                    oscNode.connect(noteGain);
+                    noteGain.connect(audioCtx.destination);
+                    oscNode.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    noteGain.gain.setValueAtTime(0.1, now + idx * 0.08);
+                    noteGain.gain.linearRampToValueAtTime(0, now + idx * 0.08 + 0.3);
+                    oscNode.start(now + idx * 0.08);
+                    oscNode.stop(now + idx * 0.08 + 0.35);
+                });
+            } else if (type === 'water') {
+                // White noise effect for watering
+                const bufferSize = audioCtx.sampleRate * 0.4;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1000;
+                noise.connect(filter);
+                filter.connect(gainNode);
+                gainNode.gain.setValueAtTime(0.08, now);
+                gainNode.gain.linearRampToValueAtTime(0, now + 0.4);
+                noise.start(now);
+                noise.stop(now + 0.4);
+            } else if (type === 'wind') {
+                // Low rumbling sweep for breeze
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(120, now);
+                osc.frequency.exponentialRampToValueAtTime(220, now + 0.3);
+                gainNode.gain.setValueAtTime(0.08, now);
+                gainNode.gain.linearRampToValueAtTime(0, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'warmth') {
+                // Sparkling chime sound
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, now);
+                osc.frequency.exponentialRampToValueAtTime(1760, now + 0.25);
+                gainNode.gain.setValueAtTime(0.12, now);
+                gainNode.gain.linearRampToValueAtTime(0, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'quiz-right') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.3, now); // C5
+                osc.frequency.setValueAtTime(659.3, now + 0.1); // E5
+                osc.frequency.setValueAtTime(784.0, now + 0.2); // G5
+                gainNode.gain.setValueAtTime(0.15, now);
+                gainNode.gain.linearRampToValueAtTime(0, now + 0.45);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            } else if (type === 'quiz-wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.linearRampToValueAtTime(120, now + 0.25);
+                gainNode.gain.setValueAtTime(0.15, now);
+                gainNode.gain.linearRampToValueAtTime(0, now + 0.25);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+        }
+
+        
+        // --- Observation Log and Growth Metric Datasets ---
+        const growthLog = {
+            0: { root: 0, shoot: 0, notes: "Sunny is cozy inside its dry, brown seed coat. Needs WOW to wake up!" },
+            3: { root: 1.2, shoot: 0, notes: "The seed coat splits! The baby root (radicle) grows downwards." },
+            6: { root: 3.5, shoot: 0.5, notes: "The baby root spreads out! The shoot is starting to peak out." },
+            9: { root: 5.8, shoot: 2.1, notes: "Shoot pops out of the soil! The seed leaves (cotyledons) start opening." },
+            12: { root: 8.0, shoot: 4.8, notes: "First true leaves appear. Seed leaves start providing energy." },
+            15: { root: 10.5, shoot: 8.2, notes: "True leaves unfold. The seed leaves get wrinkled and shrink." },
+            18: { root: 12.2, shoot: 11.5, notes: "Seed leaves turn brown and fall off. Baby plant makes its own food!" },
+            20: { root: 14.0, shoot: 14.5, notes: "Healthy green seedling with strong roots and lush green leaves!" }
+        };
+
+        // Complete daily interpolated model for animation curves
+        function getPlantMetrics(day) {
+            let root = 0;
+            let shoot = 0;
+            let cotyledonSize = 1.0; // scale factor
+            let trueLeafSize = 0; // scale factor
+            let seedSplit = 0; // 0 (closed) to 1 (open)
+            let cotyledonFall = 0; // 0 to 1 (falling off stem)
+
+            if (day < 2) {
+                const ratio = day / 2;
+                seedSplit = ratio * 0.2;
+            } else if (day < 5) {
+                const ratio = (day - 2) / 3;
+                seedSplit = 0.2 + ratio * 0.6;
+                root = ratio * 2.5; // root grows up to 2.5cm
+            } else if (day < 9) {
+                const ratio = (day - 5) / 4;
+                seedSplit = 0.8 + ratio * 0.2;
+                root = 2.5 + ratio * 3.0;
+                shoot = ratio * 2.0; // shoot starts growing
+            } else if (day < 13) {
+                const ratio = (day - 9) / 4;
+                seedSplit = 1.0;
+                root = 5.5 + ratio * 3.0;
+                shoot = 2.0 + ratio * 3.5;
+                cotyledonSize = 1.0 - ratio * 0.2; // slight shrink
+                trueLeafSize = ratio * 0.3; // leaves emerge
+            } else if (day < 17) {
+                const ratio = (day - 13) / 4;
+                seedSplit = 1.0;
+                root = 8.5 + ratio * 2.5;
+                shoot = 5.5 + ratio * 4.5;
+                cotyledonSize = 0.8 - ratio * 0.5; // shrink rapidly to 0.3
+                trueLeafSize = 0.3 + ratio * 0.5; // true leaves expand
+            } else {
+                const ratio = (day - 17) / 3;
+                seedSplit = 1.0;
+                root = 11.0 + ratio * 3.0;
+                shoot = 10.0 + ratio * 4.5;
+                cotyledonSize = Math.max(0.1, 0.3 - ratio * 0.3); // shrivel
+                cotyledonFall = ratio; // slide off the stem node
+                trueLeafSize = 0.8 + ratio * 0.2; // fully grown true leaves
+            }
+
+            return { root, shoot, cotyledonSize, trueLeafSize, seedSplit, cotyledonFall };
+        }
+
+        
+        // --- Setup Conditions Event Handlers ---
+        const conditionButtons = [
+            { btn: condWater, type: 'water', classActive: 'border-sky-400', classBg: 'bg-sky-50', overlay: rainOverlay },
+            { btn: condOxygen, type: 'oxygen', classActive: 'border-teal-400', classBg: 'bg-teal-50', overlay: null },
+            { btn: condWarmth, type: 'warmth', classActive: 'border-amber-400', classBg: 'bg-amber-50', overlay: sunOverlay }
+        ];
+
+        conditionButtons.forEach(item => {
+            item.btn.addEventListener('click', () => {
+                conditions[item.type] = !conditions[item.type];
+                
+                // Audio response
+                playSound(item.type);
+
+                // Update styling
+                if (conditions[item.type]) {
+                    item.btn.classList.add(item.classActive, item.classBg, 'shadow-inner');
+                    item.btn.classList.remove('bg-slate-50', 'border-slate-200');
+                    item.btn.querySelector('.cond-icon-box').classList.add('bg-white');
+                    item.btn.querySelector('.cond-icon-box').classList.remove('bg-slate-200');
+                    item.btn.querySelector('.cond-status').textContent = "(ON)";
+                    item.btn.querySelector('.cond-status').classList.replace('text-slate-400', 'text-emerald-600');
+                    if (item.overlay) item.overlay.classList.remove('hidden');
+                } else {
+                    item.btn.classList.remove(item.classActive, item.classBg, 'shadow-inner');
+                    item.btn.classList.add('bg-slate-50', 'border-slate-200');
+                    item.btn.querySelector('.cond-icon-box').classList.remove('bg-white');
+                    item.btn.querySelector('.cond-icon-box').classList.add('bg-slate-200');
+                    item.btn.querySelector('.cond-status').textContent = "(Off)";
+                    item.btn.querySelector('.cond-status').classList.replace('text-emerald-600', 'text-slate-400');
+                    if (item.overlay) item.overlay.classList.add('hidden');
+                }
+
+                checkUnlockCondition();
+            });
+        });
+
+        function checkUnlockCondition() {
+            if (conditions.water && conditions.oxygen && conditions.warmth) {
+                btnPlayPause.removeAttribute('disabled');
+                daySlider.removeAttribute('disabled');
+                setupAlert.classList.replace('bg-amber-50', 'bg-emerald-50');
+                setupAlert.classList.replace('border-amber-300', 'border-emerald-300');
+                setupAlert.classList.replace('text-amber-800', 'text-emerald-800');
+                setupAlert.innerHTML = `🎉 WOW! We have Water, Oxygen, and Warmth! Click "Start Germination" below!`;
+                playSound('unlock');
+            } else {
+                btnPlayPause.setAttribute('disabled', 'true');
+                daySlider.setAttribute('disabled', 'true');
+                setupAlert.classList.replace('bg-emerald-50', 'bg-amber-50');
+                setupAlert.classList.replace('border-emerald-300', 'border-amber-300');
+                setupAlert.classList.replace('text-emerald-800', 'text-amber-800');
+                setupAlert.innerHTML = `💡 Click all 3 conditions to unlock germination!`;
+                pauseSimulation();
+            }
+        }
+
+        
+        // --- Canvas Drawing Logic ---
+        function resizeCanvas() {
+            // High DPI support
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * 2;
+            canvas.height = rect.height * 2;
+            ctx.scale(2, 2);
+            drawSimulation();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            renderJournal();
+        });
+
+        // Seedling drawing configuration coordinates
+        const seedX = 160; // center seed horizontally on canvas
+        const seedY = 190; // depth placement in the soil profile
+
+        function drawSimulation() {
+            const w = canvas.width / 2;
+            const h = canvas.height / 2;
+            ctx.clearRect(0, 0, w, h);
+
+            // 1. Draw Sky (Blue gradient)
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, seedY);
+            skyGrad.addColorStop(0, '#bae6fd'); // sky blue
+            skyGrad.addColorStop(1, '#e0f2fe');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, seedY);
+
+            // 2. Draw Sun (if warmth toggled)
+            if (conditions.warmth) {
+                ctx.beginPath();
+                ctx.arc(40, 40, 30, 0, Math.PI * 2);
+                ctx.fillStyle = '#fef08a'; // pale yellow inner sun
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 4;
+                ctx.fill();
+                ctx.stroke();
+
+                // Draw rays
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
+                    const dx = Math.cos(a);
+                    const dy = Math.sin(a);
+                    ctx.beginPath();
+                    ctx.moveTo(40 + dx * 36, 40 + dy * 36);
+                    ctx.lineTo(40 + dx * 46, 40 + dy * 46);
+                    ctx.stroke();
+                }
+            }
+
+            // 3. Draw Water droplets (if water toggled)
+            if (conditions.water && isPlaying) {
+                ctx.fillStyle = '#38bdf8';
+                for (let i = 0; i < 12; i++) {
+                    const dropX = (Math.sin(Date.now() / 150 + i) * 0.5 + 0.5) * w;
+                    const dropY = ((Date.now() / 5 + i * 40) % 180);
+                    if (dropY < seedY) {
+                        ctx.beginPath();
+                        ctx.ellipse(dropX, dropY, 2, 4, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            }
+
+            // 4. Draw Breeze / Air waves (if oxygen toggled)
+            if (conditions.oxygen) {
+                ctx.strokeStyle = '#2dd4bf';
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                for (let i = 0; i < 3; i++) {
+                    const waveY = 30 + i * 40;
+                    const shift = (Date.now() / 10) % 200;
+                    ctx.moveTo(-50 + shift, waveY);
+                    ctx.bezierCurveTo(20 + shift, waveY - 10, 50 + shift, waveY + 10, 100 + shift, waveY);
+                }
+                ctx.stroke();
+            }
+
+            // 5. Draw Soil Bed (Earth brown gradient)
+            const soilGrad = ctx.createLinearGradient(0, seedY, 0, h);
+            soilGrad.addColorStop(0, '#78350f'); // rich potting soil brown
+            soilGrad.addColorStop(1, '#451a03');
+            ctx.fillStyle = soilGrad;
+            ctx.fillRect(0, seedY, w, h - seedY);
+
+            // Soil visual grit texture (cartoon details)
+            ctx.fillStyle = '#451a03';
+            ctx.beginPath();
+            ctx.arc(60, seedY + 30, 3, 0, Math.PI * 2);
+            ctx.arc(100, seedY + 60, 2.5, 0, Math.PI * 2);
+            ctx.arc(240, seedY + 40, 3, 0, Math.PI * 2);
+            ctx.arc(280, seedY + 90, 4, 0, Math.PI * 2);
+            ctx.arc(180, seedY + 120, 2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw Grass and Worm for extra Singapore cartoon style
+            ctx.fillStyle = '#22c55e'; // Green grass spikes at the side
+            ctx.beginPath();
+            ctx.moveTo(10, seedY); ctx.lineTo(15, seedY - 10); ctx.lineTo(20, seedY);
+            ctx.moveTo(250, seedY); ctx.lineTo(256, seedY - 12); ctx.lineTo(262, seedY);
+            ctx.fill();
+
+            // Worm sticking out of ground
+            ctx.strokeStyle = '#fb7185'; // cute pink worm
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            const wormX = 50;
+            const wormY = seedY + 50;
+            const wormOsc = Math.sin(Date.now() / 300) * 3;
+            ctx.moveTo(wormX, wormY);
+            ctx.quadraticCurveTo(wormX + 10 + wormOsc, wormY - 15, wormX + 20, wormY);
+            ctx.stroke();
+            // Worm face details
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(wormX + 13 + wormOsc, wormY - 10, 1.5, 1.5);
+
+            // 6. Draw Plant & Seed (Main Simulation Model)
+            drawSeedAndPlant(w, h);
+
+            // 7. Draw Ruler Overlay (if activated)
+            if (showRuler) {
+                drawInteractiveRuler(w, h);
+            }
+        }
+
+        function drawSeedAndPlant(w, h) {
+            const metrics = getPlantMetrics(currentDay);
+
+            // Center coords of plant
+            const splitOffset = metrics.seedSplit * 8;
+
+            // DRAW ROOTS (Anchor & Grow downward)
+            if (metrics.root > 0) {
+                ctx.strokeStyle = '#fef08a'; // Creamy pale root color
+                ctx.lineWidth = 4.5;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                const rootPath = new Path2D();
+                rootPath.moveTo(seedX, seedY + 5);
+
+                // Convert simulated cm into canvas scale (1cm = 8 pixels)
+                const targetY = seedY + 5 + (metrics.root * 8);
+
+                // Bezier curve root wave
+                rootPath.bezierCurveTo(
+                    seedX - 10, seedY + 15 + (metrics.root * 2),
+                    seedX + 15, seedY + 15 + (metrics.root * 5),
+                    seedX, targetY
+                );
+                ctx.stroke(rootPath);
+
+                // Lateral side roots (branching roots appear as day increases)
+                if (currentDay > 6) {
+                    ctx.lineWidth = 2.5;
+                    // Lateral branch 1
+                    ctx.beginPath();
+                    ctx.moveTo(seedX - 3, seedY + 25);
+                    ctx.quadraticCurveTo(seedX - 25, seedY + 40, seedX - 35, seedY + 48);
+                    ctx.stroke();
+
+                    // Root hairs on Branch 1
+                    if (currentDay > 10) {
+                        ctx.lineWidth = 1;
+                        for (let j = 0; j < 3; j++) {
+                            ctx.beginPath();
+                            ctx.moveTo(seedX - 15 - j*5, seedY + 35 + j*3);
+                            ctx.lineTo(seedX - 18 - j*5, seedY + 42 + j*3);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                if (currentDay > 11) {
+                    ctx.lineWidth = 2.5;
+                    // Lateral branch 2
+                    ctx.beginPath();
+                    ctx.moveTo(seedX + 3, seedY + 45);
+                    ctx.quadraticCurveTo(seedX + 25, seedY + 65, seedX + 35, seedY + 75);
+                    ctx.stroke();
+                }
+                if (currentDay > 15) {
+                    ctx.lineWidth = 2;
+                    // Lower lateral branches
+                    ctx.beginPath();
+                    ctx.moveTo(seedX - 2, seedY + 70);
+                    ctx.quadraticCurveTo(seedX - 20, seedY + 90, seedX - 25, seedY + 105);
+                    ctx.stroke();
+                }
+            }
+
+            // DRAW SHOOT (Grows upward)
+            if (metrics.shoot > 0) {
+                ctx.strokeStyle = '#4ade80'; // Bright healthy plant green
+                ctx.lineWidth = 5;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                const targetY = seedY - (metrics.shoot * 8);
+
+                ctx.beginPath();
+                ctx.moveTo(seedX, seedY - 5);
+                
+                // Shoot curves dynamically towards light
+                ctx.bezierCurveTo(
+                    seedX + 8, seedY - 15 - (metrics.shoot * 2),
+                    seedX - 5, seedY - 15 - (metrics.shoot * 5),
+                    seedX, targetY
+                );
+                ctx.stroke();
+
+                // Draw true leaves popping at the tip of shoot
+                if (metrics.trueLeafSize > 0) {
+                    ctx.save();
+                    ctx.translate(seedX, targetY);
+                    ctx.scale(metrics.trueLeafSize, metrics.trueLeafSize);
+
+                    // True leaf 1 (Left)
+                    ctx.fillStyle = '#22c55e';
+                    ctx.strokeStyle = '#15803d';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.ellipse(-14, -8, 14, 8, -Math.PI / 6, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    // Leaf vein
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(-24, -12);
+                    ctx.stroke();
+
+                    // True leaf 2 (Right)
+                    ctx.beginPath();
+                    ctx.ellipse(14, -8, 14, 8, Math.PI / 6, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    // Leaf vein
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(24, -12);
+                    ctx.stroke();
+
+                    ctx.restore();
+                }
+
+                // DRAW SEED LEAVES / COTYLEDONS (Can pop along stem and wither)
+                if (metrics.cotyledonSize > 0) {
+                    // Node on shoot stem where cotyledons are attached
+                    // Over the days, this node moves upwards as the stem elongates
+                    const nodeY = Math.max(targetY + 8, seedY - 15); // limit near ground early on
+
+                    ctx.save();
+                    // Slide down to soil if they shrivel and drop off
+                    let dropYOffset = 0;
+                    if (metrics.cotyledonFall > 0) {
+                        dropYOffset = metrics.cotyledonFall * (seedY - nodeY + 10);
+                    }
+                    
+                    ctx.translate(seedX, nodeY + dropYOffset);
+                    ctx.scale(metrics.cotyledonSize, metrics.cotyledonSize);
+
+                    // Rotate cotyledons slightly downward as they drop off
+                    if (metrics.cotyledonFall > 0) {
+                        ctx.rotate(metrics.cotyledonFall * 0.4);
+                    }
+
+                    // Determine cotyledon color (green -> yellowish -> brownish)
+                    let cotColor = '#a3e635'; // plump lime green
+                    let strokeColor = '#65a30d';
+                    if (currentDay > 14) {
+                        cotColor = '#facc15'; // yellowish/wrinkled
+                        strokeColor = '#ca8a04';
+                    }
+                    if (currentDay > 17) {
+                        cotColor = '#b45309'; // brownish shriveled
+                        strokeColor = '#78350f';
+                    }
+
+                    ctx.fillStyle = cotColor;
+                    ctx.strokeStyle = strokeColor;
+                    ctx.lineWidth = 1.5;
+
+                    // Left cotyledon half
+                    ctx.beginPath();
+                    ctx.ellipse(-8, -2, 10, 6, -Math.PI / 10, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Right cotyledon half
+                    ctx.beginPath();
+                    ctx.ellipse(8, -2, 10, 6, Math.PI / 10, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.restore();
+                }
+            }
+
+            // DRAW SEED COAT (Sunny's outer shell halves splitting)
+            ctx.save();
+            ctx.translate(seedX, seedY);
+
+            // Left seed coat half
+            ctx.rotate(-splitOffset * 0.04);
+            ctx.fillStyle = '#854d0e'; // Dry bean coat brown
+            ctx.strokeStyle = '#451a03';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            // Kidney bean outline left side
+            ctx.ellipse(-8 + (-splitOffset * 0.3), 0, 10, 15, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            // Little eyes on Sunny
+            if (currentDay < 14) {
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(-8, -2, 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(seedX, seedY);
+            // Right seed coat half
+            ctx.rotate(splitOffset * 0.04);
+            ctx.fillStyle = '#854d0e';
+            ctx.strokeStyle = '#451a03';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(8 + (splitOffset * 0.3), 0, 10, 15, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawInteractiveRuler(w, h) {
+            ctx.strokeStyle = 'rgba(14, 116, 144, 0.5)'; // clean cyan tint ruler
+            ctx.lineWidth = 1;
+            ctx.fillStyle = '#0e7490';
+            ctx.font = 'bold 9px Quicksand, sans-serif';
+
+            // Ruler background bounding bar
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.fillRect(w - 38, 10, 28, h - 20);
+            ctx.strokeStyle = '#0e7490';
+            ctx.strokeRect(w - 38, 10, 28, h - 20);
+
+            // Tick marks
+            ctx.fillStyle = '#0e7490';
+            ctx.textAlign = 'right';
+            
+            // Draw cm markings from soil level up and down
+            // 1cm is mapped to 8 pixels
+            const pxPerCm = 8;
+            
+            // Shoot ruler going UP (0 to 18 cm)
+            for (let cm = 0; cm <= 18; cm++) {
+                const tickY = seedY - (cm * pxPerCm);
+                if (tickY < 15) continue; // bound checker
+                
+                ctx.beginPath();
+                ctx.moveTo(w - 38, tickY);
+                if (cm % 5 === 0) {
+                    ctx.lineTo(w - 24, tickY);
+                    ctx.fillText(cm + "cm", w - 14, tickY + 3);
+                } else {
+                    ctx.lineTo(w - 30, tickY);
+                }
+                ctx.stroke();
+            }
+
+            // Root ruler going DOWN (0 to 18 cm)
+            for (let cm = 1; cm <= 18; cm++) {
+                const tickY = seedY + (cm * pxPerCm);
+                if (tickY > h - 15) continue; // bound checker
+                
+                ctx.beginPath();
+                ctx.moveTo(w - 38, tickY);
+                if (cm % 5 === 0) {
+                    ctx.lineTo(w - 24, tickY);
+                    ctx.fillText("-" + cm, w - 14, tickY + 3);
+                } else {
+                    ctx.lineTo(w - 30, tickY);
+                }
+                ctx.stroke();
+            }
+
+            // Highlight Soil Level Zero
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(w - 45, seedY);
+            ctx.lineTo(w - 10, seedY);
+            ctx.stroke();
+            ctx.fillStyle = '#ef4444';
+            ctx.fillText("Soil", w - 48, seedY + 3);
+        }
+
+        
+        // --- Core Simulation Engine Loop ---
+        let lastTimestamp = 0;
+        
+        function updateSimulation(timestamp) {
+            if (!isPlaying) return;
+
+            if (!lastTimestamp) lastTimestamp = timestamp;
+            const delta = timestamp - lastTimestamp;
+            lastTimestamp = timestamp;
+
+            // Increment simulation clock
+            let step = 0.04;
+            if (speedSetting === 'slow') step = 0.015;
+            if (speedSetting === 'fast') step = 0.12;
+
+            currentDay += step;
+
+            // Caps on final simulation timeline
+            if (currentDay >= 20.0) {
+                currentDay = 20.0;
+                pauseSimulation();
+                isFinished = true;
+                playSound('success');
+                successOverlay.classList.remove('hidden');
+            }
+
+            // Sync widgets
+            daySlider.value = currentDay;
+            lblDayCount.textContent = Math.floor(currentDay);
+            lblSliderVal.textContent = currentDay.toFixed(1);
+
+            updateNarrationBubble(Math.floor(currentDay));
+            drawSimulation();
+            highlightJournalRow(Math.floor(currentDay));
+
+            requestAnimationFrame(updateSimulation);
+        }
+
+        function startSimulation() {
+            if (currentDay >= 20.0) {
+                resetSimulation();
+            }
+            isPlaying = true;
+            playIcon.classList.replace('fa-play', 'fa-pause');
+            playText.textContent = "Pause Experiment";
+            lastTimestamp = 0;
+            requestAnimationFrame(updateSimulation);
+        }
+
+        function pauseSimulation() {
+            isPlaying = false;
+            playIcon.classList.replace('fa-pause', 'fa-play');
+            playText.textContent = "Continue Growing";
+        }
+
+        function resetSimulation() {
+            pauseSimulation();
+            currentDay = 0.0;
+            isFinished = false;
+            daySlider.value = 0;
+            lblDayCount.textContent = "0";
+            lblSliderVal.textContent = "0.0";
+            successOverlay.classList.add('hidden');
+            updateNarrationBubble(0);
+            drawSimulation();
+            renderJournal();
+        }
+
+        
+        // Synchronized Text Narrative logic
+        let currentNarrationIndex = -1;
+
+        function updateNarrationBubble(dayInt) {
+            // Find appropriate milestone segment
+            const milestones = Object.keys(growthLog).map(Number).sort((a,b)=>a-b);
+            let activeMilestone = 0;
+            
+            for (let i = 0; i < milestones.length; i++) {
+                if (dayInt >= milestones[i]) {
+                    activeMilestone = milestones[i];
+                }
+            }
+
+            // Update DOM context only on transition intervals
+            if (activeMilestone !== currentNarrationIndex) {
+                currentNarrationIndex = activeMilestone;
+                const log = growthLog[activeMilestone];
+                
+                narrationText.innerHTML = `<strong>Day ${activeMilestone}:</strong> ${log.notes}`;
+                lblStatus.textContent = activeMilestone === 0 ? "Sleeping seed" : `Germinating: Day ${activeMilestone}`;
+            }
+        }
+
+        // --- Event Listeners binding for playback ---
+        btnPlayPause.addEventListener('click', () => {
+            playSound('click');
+            if (isPlaying) {
+                pauseSimulation();
+            } else {
+                startSimulation();
+            }
+        });
+
+        btnReset.addEventListener('click', () => {
+            playSound('click');
+            resetSimulation();
+        });
+
+        btnReplaySuccess.addEventListener('click', () => {
+            playSound('click');
+            resetSimulation();
+            startSimulation();
+        });
+
+        // Manual range scrubber support
+        daySlider.addEventListener('input', (e) => {
+            currentDay = parseFloat(e.target.value);
+            lblDayCount.textContent = Math.floor(currentDay);
+            lblSliderVal.textContent = currentDay.toFixed(1);
+            
+            updateNarrationBubble(Math.floor(currentDay));
+            drawSimulation();
+            highlightJournalRow(Math.floor(currentDay));
+        });
+
+        // Speed presets toggling
+        const speedButtons = [
+            { btn: speedSlow, label: 'slow' },
+            { btn: speedNormal, label: 'normal' },
+            { btn: speedFast, label: 'fast' }
+        ];
+
+        speedButtons.forEach(config => {
+            config.btn.addEventListener('click', () => {
+                playSound('click');
+                speedSetting = config.label;
+                speedButtons.forEach(b => {
+                    b.btn.classList.remove('bg-emerald-500', 'text-white', 'border-emerald-600');
+                    b.btn.classList.add('bg-white', 'border-slate-200');
+                });
+                config.btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+                config.btn.classList.remove('bg-white', 'border-slate-200');
+            });
+        });
+
+        // sound fx Toggle
+        btnSoundToggle.addEventListener('click', () => {
+            sfxOn = !sfxOn;
+            if (sfxOn) {
+                soundIcon.classList.replace('fa-bell-slash', 'fa-bell');
+                soundText.textContent = "SFX: ON";
+                playSound('click');
+            } else {
+                soundIcon.classList.replace('fa-bell', 'fa-bell-slash');
+                soundText.textContent = "SFX: OFF";
+            }
+        });
+
+        // Interactive Ruler toggling
+        document.getElementById('btnToggleRuler').addEventListener('click', (e) => {
+            playSound('click');
+            showRuler = !showRuler;
+            document.getElementById('rulerText').textContent = showRuler ? "ON" : "OFF";
+            drawSimulation();
+        });
+
+        
+        // --- Observation Log Table Rendering ---
+        function renderJournal() {
+            const tbody = document.getElementById('tblMeasurements');
+            tbody.innerHTML = '';
+
+            Object.keys(growthLog).forEach(day => {
+                const metrics = getPlantMetrics(parseFloat(day));
+                const tr = document.createElement('tr');
+                tr.id = `row-day-${day}`;
+                tr.className = 'border-b border-teal-50 hover:bg-teal-50/50 transition-colors duration-150 cursor-pointer';
+                tr.setAttribute('onclick', `scrubToDay(${day})`);
+
+                tr.innerHTML = `
+                    <td class="p-2.5 font-bold text-teal-800">Day ${day}</td>
+                    <td class="p-2.5">${metrics.root > 0 ? metrics.root.toFixed(1) + ' cm' : '0.0 cm'}</td>
+                    <td class="p-2.5">${metrics.shoot > 0 ? metrics.shoot.toFixed(1) + ' cm' : '0.0 cm'}</td>
+                    <td class="p-2.5 text-[10px] text-slate-500 italic">${growthLog[day].notes}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+            highlightJournalRow(0);
+        }
+
+        function scrubToDay(dayVal) {
+            playSound('click');
+            currentDay = parseFloat(dayVal);
+            daySlider.value = currentDay;
+            lblDayCount.textContent = Math.floor(currentDay);
+            lblSliderVal.textContent = currentDay.toFixed(1);
+            
+            updateNarrationBubble(Math.floor(currentDay));
+            drawSimulation();
+            highlightJournalRow(Math.floor(currentDay));
+        }
+
+        function highlightJournalRow(dayInt) {
+            // Un-highlight everyone
+            document.querySelectorAll('#tblMeasurements tr').forEach(row => {
+                row.classList.remove('bg-teal-100', 'scale-105', 'font-bold');
+            });
+
+            // Find closest lower milestone
+            const milestones = Object.keys(growthLog).map(Number).sort((a,b)=>a-b);
+            let activeMilestone = 0;
+            for (let i = 0; i < milestones.length; i++) {
+                if (dayInt >= milestones[i]) {
+                    activeMilestone = milestones[i];
+                }
+            }
+
+            const activeRow = document.getElementById(`row-day-${activeMilestone}`);
+            if (activeRow) {
+                activeRow.classList.add('bg-teal-100', 'font-bold');
+            }
+        }
+
+        
+        // --- Singapore School Kid review quiz system ---
+        const quizDatabase = [
+            {
+                q: "What emerges FIRST from the seed?",
+                opts: ["The green leaf", "The baby root (radicle)", "The seed coat"],
+                ans: 1,
+                fact: "Correct! The root grows first to anchor the plant and drink water."
+            },
+            {
+                q: "Where does the baby plant get food BEFORE true leaves grow?",
+                opts: ["The seed leaves (cotyledons)", "From the soil", "From the sun"],
+                ans: 0,
+                fact: "Well done! The seed leaves store food for the baby plant."
+            },
+            {
+                q: "What happens to seed leaves when the true leaves are fully grown?",
+                opts: ["They grow bigger", "They stay green forever", "They turn brown, shrink, and fall off"],
+                ans: 2,
+                fact: "Spot on! The seed leaves shrivel and drop off once they run out of food."
+            }
+        ];
+
+        let activeQuizIndex = 0;
+
+        function renderQuizQuestion() {
+            const quiz = quizDatabase[activeQuizIndex];
+            const qBox = document.getElementById('quizQuestion');
+            qBox.textContent = quiz.q;
+
+            const container = document.getElementById('quizContainer');
+            // Clean up options
+            const oldOptions = container.querySelectorAll('.quiz-opt');
+            oldOptions.forEach(opt => opt.remove());
+
+            // Build new dynamic buttons
+            quiz.opts.forEach((optText, index) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-opt w-full text-left p-2.5 border-2 border-slate-200 hover:border-sky-400 rounded-xl text-xs transition-all font-bold bg-white active:scale-95";
+                btn.innerHTML = optText;
+                btn.setAttribute('onclick', `evaluateQuizAnswer(${index})`);
+                container.appendChild(btn);
+            });
+        }
+
+        function evaluateQuizAnswer(selectedIndex) {
+            const quiz = quizDatabase[activeQuizIndex];
+            const feedbackBox = document.getElementById('quizFeedback');
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'bg-rose-50', 'border-rose-300', 'text-rose-800');
+
+            if (selectedIndex === quiz.ans) {
+                playSound('quiz-right');
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+                feedbackBox.innerHTML = `✨ Correct! ${quiz.fact}`;
+                
+                // Advance quiz after delay
+                activeQuizIndex = (activeQuizIndex + 1) % quizDatabase.length;
+                setTimeout(() => {
+                    feedbackBox.classList.add('hidden');
+                    renderQuizQuestion();
+                }, 4500);
+            } else {
+                playSound('quiz-wrong');
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-800');
+                feedbackBox.innerHTML = `❌ Try again! Hint: Read the observation notes on the right side.`;
+            }
+        }
+
+        // Run first quiz item
+        renderQuizQuestion();
+
+    </script>
+</body>
+</html>
