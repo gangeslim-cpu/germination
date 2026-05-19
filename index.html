@@ -129,11 +129,11 @@
                 </div>
             </div>
 
-            <!-- The WOW Germination Conditions Checklist (Water, Oxygen, Warmth) -->
+            <!-- The WAW Germination Conditions Checklist (Water, Air, Warmth) -->
             <div class="bg-white rounded-2xl p-4 shadow-md border-4 border-amber-200">
                 <h3 class="text-lg text-amber-700 mb-2 flex items-center gap-2">
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    <span>The "W.O.W!" Conditions</span>
+                    <span>The "W.A.W!" Conditions</span>
                 </h3>
                 <p class="text-xs text-slate-500 mb-4">A seed needs 3 main things to wake up from its sleep!</p>
                 
@@ -147,12 +147,12 @@
                         <span class="text-[10px] text-slate-400 cond-status">(Off)</span>
                     </button>
 
-                    <!-- Oxygen (O) Button -->
-                    <button id="condOxygen" class="cond-btn p-3 bg-slate-50 border-2 border-slate-200 rounded-xl hover:bg-teal-50 transition-all flex flex-col items-center gap-1.5">
+                    <!-- Air (A) Button -->
+                    <button id="condAir" class="cond-btn p-3 bg-slate-50 border-2 border-slate-200 rounded-xl hover:bg-teal-50 transition-all flex flex-col items-center gap-1.5">
                         <span class="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-lg shadow-inner cond-icon-box">
                             <i class="fa-solid fa-wind text-teal-500"></i>
                         </span>
-                        <span class="text-xs font-bold uppercase tracking-wider">Oxygen</span>
+                        <span class="text-xs font-bold uppercase tracking-wider">Air</span>
                         <span class="text-[10px] text-slate-400 cond-status">(Off)</span>
                     </button>
 
@@ -186,7 +186,7 @@
                         </div>
                         <div class="flex flex-col gap-2">
                             <button onclick="checkAnswer(true)" class="quiz-opt w-full text-left p-2 border-2 border-slate-200 hover:border-sky-400 rounded-xl text-xs transition-all font-bold">
-                                👍 Yes! Water, Oxygen, and Warmth are enough.
+                                👍 Yes! Water, Air, and Warmth are enough.
                             </button>
                             <button onclick="checkAnswer(false)" class="quiz-opt w-full text-left p-2 border-2 border-slate-200 hover:border-sky-400 rounded-xl text-xs transition-all font-bold">
                                 👎 No! It must have rich soil first.
@@ -330,10 +330,10 @@
         let sfxOn = true;
         let isFinished = false;
 
-        // Condition States (Water, Oxygen, Warmth) - Required to begin!
+        // Condition States (Water, Air, Warmth) - Required to begin!
         const conditions = {
             water: false,
-            oxygen: false,
+            air: false,
             warmth: false
         };
 
@@ -355,7 +355,7 @@
 
         // Condition elements
         const condWater = document.getElementById('condWater');
-        const condOxygen = document.getElementById('condOxygen');
+        const condAir = document.getElementById('condAir');
         const condWarmth = document.getElementById('condWarmth');
         const setupAlert = document.getElementById('setupAlert');
 
@@ -447,7 +447,7 @@
                 gainNode.gain.linearRampToValueAtTime(0, now + 0.4);
                 noise.start(now);
                 noise.stop(now + 0.4);
-            } else if (type === 'wind') {
+            } else if (type === 'air') {
                 // Low rumbling sweep for breeze
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(120, now);
@@ -488,7 +488,7 @@
         
         // --- Observation Log and Growth Metric Datasets ---
         const growthLog = {
-            0: { root: 0, shoot: 0, notes: "Sunny is cozy inside its dry, brown seed coat. Needs WOW to wake up!" },
+            0: { root: 0, shoot: 0, notes: "Sunny is cozy inside its dry, brown seed coat. Needs WAW to wake up!" },
             3: { root: 1.2, shoot: 0, notes: "The seed coat splits! The baby root (radicle) grows downwards." },
             6: { root: 3.5, shoot: 0.5, notes: "The baby root spreads out! The shoot is starting to peak out." },
             9: { root: 5.8, shoot: 2.1, notes: "Shoot pops out of the soil! The seed leaves (cotyledons) start opening." },
@@ -550,7 +550,7 @@
         // --- Setup Conditions Event Handlers ---
         const conditionButtons = [
             { btn: condWater, type: 'water', classActive: 'border-sky-400', classBg: 'bg-sky-50', overlay: rainOverlay },
-            { btn: condOxygen, type: 'oxygen', classActive: 'border-teal-400', classBg: 'bg-teal-50', overlay: null },
+            { btn: condAir, type: 'air', classActive: 'border-teal-400', classBg: 'bg-teal-50', overlay: null },
             { btn: condWarmth, type: 'warmth', classActive: 'border-amber-400', classBg: 'bg-amber-50', overlay: sunOverlay }
         ];
 
@@ -585,13 +585,13 @@
         });
 
         function checkUnlockCondition() {
-            if (conditions.water && conditions.oxygen && conditions.warmth) {
+            if (conditions.water && conditions.air && conditions.warmth) {
                 btnPlayPause.removeAttribute('disabled');
                 daySlider.removeAttribute('disabled');
                 setupAlert.classList.replace('bg-amber-50', 'bg-emerald-50');
                 setupAlert.classList.replace('border-amber-300', 'border-emerald-300');
                 setupAlert.classList.replace('text-amber-800', 'text-emerald-800');
-                setupAlert.innerHTML = `🎉 WOW! We have Water, Oxygen, and Warmth! Click "Start Germination" below!`;
+                setupAlert.innerHTML = `🎉 WOW! We have Water, Air, and Warmth! Click "Start Germination" below!`;
                 playSound('unlock');
             } else {
                 btnPlayPause.setAttribute('disabled', 'true');
@@ -675,8 +675,8 @@
                 }
             }
 
-            // 4. Draw Breeze / Air waves (if oxygen toggled)
-            if (conditions.oxygen) {
+            // 4. Draw Breeze / Air waves (if air toggled)
+            if (conditions.air) {
                 ctx.strokeStyle = '#2dd4bf';
                 ctx.lineWidth = 2;
                 ctx.lineCap = 'round';
